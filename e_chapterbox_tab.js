@@ -299,8 +299,9 @@ if (!is_subject_unlocked && locked_chapters_count === 0 && subject_data.chapters
         let price_per_ch = subject_data.price_per_chapter || 0;
         
         let total_off = (actual - current) + (unlocked_individual_count * price_per_ch);
+        let final_price = Math.max(0, current - (unlocked_individual_count * price_per_ch));
         
-        let btn_html = `Unlock for ₹${current}`;
+        let btn_html = `Unlock for ₹${final_price}`;
         if (total_off > 0) {
           btn_html += `<span class="off-text">(₹${total_off} off!)</span>`;
         }
@@ -311,7 +312,7 @@ if (!is_subject_unlocked && locked_chapters_count === 0 && subject_data.chapters
         unlock_btn.onclick = function() {
           let total_balance = (user_data.balance || 0) + (user_data.earned_balance || 0);
           // UNLOCK IF ENOUGH BALANCE
-          if (total_balance >= current) {
+          if (total_balance >= final_price) {
             active_data_action_skeleton_fc("Unlocking")
             web_para.ative_realtime = subject_item_id;
             manage_supabase_connection();
