@@ -45,8 +45,8 @@ if (subject_item_id.startsWith('njee_')) {
         }
         
       }else if (subject_item_id.includes("10")){
-        subject_data= null;
-        //subject_data = cbse10_chap_data[subject_item_id];
+        //subject_data= null;
+        subject_data = cbse10_chap_data[subject_item_id];
       }else if (subject_item_id.includes("11")){
         //subject_data = cbse11_chap_data[subject_item_id];
         subject_data= null;
